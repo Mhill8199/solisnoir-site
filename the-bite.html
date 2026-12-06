@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bite — Offshore Pelagic Intelligence | Solis Noir LLC</title>
+  <meta name="description" content="The Bite is offshore pelagic intelligence from Solis Noir LLC: live NOAA buoy telemetry, chlorophyll and SST overlays, bathymetry, fuel-range plotting, and an offline marine vault." />
+  <meta name="theme-color" content="#070709" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-elevated: #0E0F14;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --gold-primary: #D4AF37;
+      --gold-soft: #E6C768;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--gold-primary); }
+
+    .back-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold-primary);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .back-link:hover { opacity: 0.75; }
+
+    .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+    .nav-toggle-label {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--gold-soft);
+      position: relative;
+      content: "";
+    }
+
+    .nav-toggle-label span::before { position: absolute; top: -5px; }
+    .nav-toggle-label span::after { position: absolute; top: 5px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .nav-links a.anchor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a.anchor:hover { color: var(--gold-soft); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-primary));
+      color: var(--bg-obsidian);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      padding: 0.78rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(230, 199, 104, 0.45);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .nav-links .btn-primary {
+      padding: 0.62rem 0.95rem;
+      font-size: 0.8rem;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+    section { scroll-margin-top: 6.5rem; }
+
+    .hero {
+      padding: 4.5rem 0 3.25rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: end;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .subhead {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 40rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 168px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .store-badge:hover { border-color: rgba(212, 175, 55, 0.45); }
+
+    .store-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .store-name { font-weight: 600; font-size: 0.92rem; line-height: 1.3; }
+
+    .hero-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.4rem 1.35rem;
+    }
+
+    .hero-panel h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-panel li {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding: 0.55rem 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .hero-panel li strong { color: var(--text-primary); font-weight: 500; }
+
+    .section-head { padding: 3.5rem 0 1.4rem; }
+
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head p { color: var(--text-secondary); max-width: 40rem; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.35rem 1.25rem 1.45rem;
+    }
+
+    .feature-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-primary);
+      margin-bottom: 0.7rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.55rem;
+      line-height: 1.35;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .platform-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+    }
+
+    .platform-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .platform-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .support {
+      margin-top: 3.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .support h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .support p { color: var(--text-secondary); font-size: 0.95rem; max-width: 38rem; }
+
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .text-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding-bottom: 0.15rem;
+    }
+
+    .text-link:hover { border-bottom-color: var(--gold-primary); }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem 2.4rem;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      margin-top: 0.85rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--gold-soft); }
+
+    @media (max-width: 900px) {
+      .hero, .feature-grid, .platform-grid { grid-template-columns: 1fr 1fr; }
+      .hero { align-items: start; }
+      .support { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle-label { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.75rem 1.25rem 1rem;
+        background: rgba(7, 7, 9, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-toggle:checked ~ .nav-links { display: flex; }
+
+      .nav-links a.anchor { padding: 0.7rem 0.15rem; }
+
+      .nav-links .btn-primary { margin-top: 0.45rem; }
+
+      .hero, .feature-grid, .platform-grid { grid-template-columns: 1fr; }
+
+      .hero { padding-top: 2.75rem; }
+
+      .store-badge { flex: 1 1 140px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand-block">
+        <a href="/" class="brand">SOLIS <span>NOIR</span> LLC</a>
+        <a href="/" class="back-link">&larr; Back to Studio</a>
+      </div>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu"><span></span></label>
+      <nav class="nav-links">
+        <a class="anchor" href="#features">Features</a>
+        <a class="anchor" href="#platforms">Platforms</a>
+        <a class="anchor" href="#privacy">Privacy</a>
+        <a class="btn-primary" href="https://the-bite-app.netlify.app/" target="_blank" rel="noopener noreferrer">Launch Web App &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Solis Noir Marine Telemetry</p>
+        <h1>The Bite</h1>
+        <p class="subhead">Offshore pelagic intelligence, live NOAA buoy telemetry, and offline marine navigation built for serious bluewater runs.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://the-bite-app.netlify.app/" target="_blank" rel="noopener noreferrer">Launch Web App &rarr;</a>
+          <!-- Drop the App Store listing URL into href -->
+          <a class="store-badge" href="#" aria-label="Download on the iOS App Store">
+            <span class="store-kicker">Download on the</span>
+            <span class="store-name">iOS App Store</span>
+          </a>
+          <!-- Drop the Google Play listing URL into href -->
+          <a class="store-badge" href="#" aria-label="Get it on Google Play">
+            <span class="store-kicker">Get it on</span>
+            <span class="store-name">Google Play</span>
+          </a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <h2>Built for the run</h2>
+        <ul>
+          <li><strong>Live ocean</strong> — NOAA buoys, SST, and chlorophyll edges</li>
+          <li><strong>The boat</strong> — fuel range, course checks, canyon contours</li>
+          <li><strong>Offline</strong> — licenses, waypoints, and catch logs past cell range</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <p class="eyebrow">01 // Capabilities</p>
+        <h2>What the cockpit holds.</h2>
+        <p>A single marine workspace for conditions, bottom, range, and the documents you need when the coast drops off the screen.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-index">01</div>
+          <h3>Live NOAA Buoy Telemetry</h3>
+          <p>Real-time swell height, dominant period, wind speed/direction, and water temperature across coastal and offshore stations.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">02</div>
+          <h3>Chlorophyll &amp; SST Overlays</h3>
+          <p>Toggleable green-to-blue chlorophyll edges and sea surface temperature breaks to pinpoint pelagic feeding zones.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">03</div>
+          <h3>Bathymetry &amp; Canyon Contours</h3>
+          <p>High-contrast underwater topography including Scripps Canyon and offshore banks.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">04</div>
+          <h3>Vessel Fuel-Range &amp; Course Plotting</h3>
+          <p>Custom vessel burn-rate calculations, range rings, and go/no-go offshore route checks.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">05</div>
+          <h3>Offline Offshore Vault</h3>
+          <p>Local caching for waypoints, catch logs, and California/Mexico fishing licenses when cell service drops past the horizon.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">06</div>
+          <h3>Private Catch Log &amp; Trophy Room</h3>
+          <p>Encrypted cloud sync for species logs, conditions, and personal waypoints—never shared or sold.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="section-head">
+        <p class="eyebrow">02 // Platforms</p>
+        <h2>Web now. Stores ready.</h2>
+        <p>The live web app is open. iOS and Android listings can take their store URLs without changing the page layout.</p>
+      </div>
+      <div class="platform-grid">
+        <article class="platform-card">
+          <h3>Web</h3>
+          <p>Open the offshore cockpit in the browser, including overlays, buoys, and course checks.</p>
+          <a class="btn-primary" href="https://the-bite-app.netlify.app/" target="_blank" rel="noopener noreferrer">Launch Web App &rarr;</a>
+        </article>
+        <article class="platform-card">
+          <h3>iOS</h3>
+          <p>App Store badge is in place. Replace the link destination when the listing is live.</p>
+          <!-- Drop the App Store listing URL into href -->
+          <a class="store-badge" href="#" aria-label="Download on the iOS App Store">
+            <span class="store-kicker">Download on the</span>
+            <span class="store-name">iOS App Store</span>
+          </a>
+        </article>
+        <article class="platform-card">
+          <h3>Android</h3>
+          <p>Google Play badge is in place. Replace the link destination when the listing is live.</p>
+          <!-- Drop the Google Play listing URL into href -->
+          <a class="store-badge" href="#" aria-label="Get it on Google Play">
+            <span class="store-kicker">Get it on</span>
+            <span class="store-name">Google Play</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="privacy" class="support">
+      <div>
+        <p class="eyebrow">Support &amp; Compliance</p>
+        <h2>Questions, privacy, and account requests.</h2>
+        <p>Privacy practices for The Bite and the rest of the studio live in one policy. Product support goes straight to the studio desk.</p>
+      </div>
+      <div class="support-links">
+        <a class="text-link" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-link" href="mailto:hello@solisnoir.com">hello@solisnoir.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-copy">&copy; 2026 SOLIS NOIR LLC. ALL RIGHTS RESERVED. HAMILTON, MONTANA.</p>
+    <div class="footer-links">
+      <a href="/">Studio Home</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

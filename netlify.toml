@@ -7,3 +7,18 @@
   from = "/privacy-policy"
   to = "/privacy-policy.html"
   status = 200
+
+[[redirects]]
+  from = "/the-bite"
+  to = "/the-bite.html"
+  status = 200
+
+[[redirects]]
+  from = "/the-turn"
+  to = "/the-turn.html"
+  status = 200
+
+[[redirects]]
+  from = "/support"
+  to = "/support.html"
+  status = 200
