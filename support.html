@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Support &amp; Help Center — Solis Noir LLC, The Bite &amp; The Turn</title>
+  <meta name="description" content="Official support center, FAQs, account assistance, and contact details for Solis Noir LLC applications: The Bite and The Turn." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-elevated: #0E0F14;
+      --bg-input: #090A0E;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-focus: rgba(212, 175, 55, 0.55);
+      --gold-primary: #D4AF37;
+      --gold-soft: #E6C768;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand span {
+      color: var(--gold-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold-primary);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 0.75;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .channel-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+
+    .channel-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .channel-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .channel-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      margin: 2.5rem 0 1.1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.25rem 1.5rem;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      color: var(--gold-primary);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    .faq-answer {
+      padding: 0 1.5rem 1.35rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.08);
+      padding-top: 1rem;
+    }
+
+    .form-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold-primary);
+      color: #070709;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-soft);
+    }
+
+    a.inline-link {
+      color: var(--gold-primary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    a.inline-link:hover {
+      border-bottom-color: var(--gold-primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--gold-primary);
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand">SOLIS <span>NOIR</span> LLC</a>
+      <div class="nav-links">
+        <a href="/privacy-policy" class="nav-link">Privacy</a>
+        <a href="/" class="nav-link">&larr; Back to Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Application Help Center</div>
+    <h1>Support &amp; Troubleshooting</h1>
+    <p class="lead">
+      Technical assistance, account and subscription help, and direct support contacts for <strong>The Bite</strong> and <strong>The Turn</strong>, developed and published by Solis Noir LLC.
+    </p>
+    <div class="meta-bar">
+      <span>SUPPORT EMAIL: HELLO@SOLISNOIR.COM</span>
+      <span>RESPONSE TARGET: WITHIN 1 BUSINESS DAY</span>
+      <span>APPS: THE BITE &amp; THE TURN</span>
+    </div>
+
+    <div class="channels-grid">
+      <div class="channel-card">
+        <div class="channel-tag">Direct Support</div>
+        <h2>Email Engineering &amp; Support</h2>
+        <p>For bug reports, telemetry issues, billing questions, or account deletion requests across iOS, Android, and Web.</p>
+        <a href="mailto:hello@solisnoir.com?subject=App%20Support%20Request" class="inline-link">hello@solisnoir.com</a>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-tag">Marine Telemetry</div>
+        <h2>The Bite — Web &amp; App</h2>
+        <p>Offshore NOAA buoy stations, chlorophyll/SST layers, vessel fuel range, and offline license vault.</p>
+        <a href="/the-bite" class="inline-link">Product Overview &rarr;</a>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-tag">Golf Caddie &amp; Social</div>
+        <h2>The Turn — Web &amp; App</h2>
+        <p>Course GPS maps, hole geometry, handicap calibration, bag profiles, and golfer round-matching.</p>
+        <a href="/the-turn" class="inline-link">Product Overview &rarr;</a>
+      </div>
+    </div>
+
+    <h2 class="section-heading">The Bite — Frequently Asked Questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How do I use The Bite offshore when I lose cellular reception?</summary>
+      <div class="faq-answer">
+        Before leaving the harbor, open <strong>The Bite</strong> while connected to Wi-Fi or cellular service so map tiles, recent NOAA buoy readings, waypoints, and your saved California/Mexico fishing licenses cache locally on your device. Your saved waypoints and offline license vault remain accessible outside cell range, and new catch logs sync automatically once connectivity returns.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is a specific NOAA buoy or SST layer showing delayed data?</summary>
+      <div class="faq-answer">
+        Oceanographic buoys report on scheduled intervals (typically every 30 to 60 minutes), and satellite sea surface temperature (SST) or chlorophyll imagery updates after orbital passes and cloud-cover filtering. Pull down to refresh or toggle map pill layers in <strong>Bite Map</strong> to fetch the latest available telemetry.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Are my private fishing waypoints and catch logs visible to other anglers?</summary>
+      <div class="faq-answer">
+        No. All waypoints, fuel calculations, and catch records are protected by row-level security and remain strictly private to your authenticated account unless you explicitly generate and share a summary card.
+      </div>
+    </details>
+
+    <h2 class="section-heading">The Turn — Frequently Asked Questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How do I enable accurate on-course GPS yardages in The Turn?</summary>
+      <div class="faq-answer">
+        Allow <strong>Precise Location</strong> permission for <strong>The Turn</strong> in your iOS or Android device settings. When starting a round, select your course and tee box so front, center, and back green distances, bunker carries, and hazard layup numbers update continuously as you walk or ride.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How does golfer matchmaking and privacy control work?</summary>
+      <div class="faq-answer">
+        Round-matching is completely opt-in. You control your discovery radius, course search area, handicap compatibility range, and partner preferences. You can pause matchmaking discovery, hide your profile, or block/report any user directly inside the app at any time.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I customize my golf bag, putters, and golf ball preferences?</summary>
+      <div class="faq-answer">
+        Open your golfer profile in <strong>The Turn</strong> to add your exact driver, irons, wedges (including loft, bounce, and grind), putter model, and preferred golf ball so club distances and round logs reflect your actual setup.
+      </div>
+    </details>
+
+    <h2 class="section-heading">Account, Subscriptions &amp; Data Deletion</h2>
+
+    <details class="faq-item" open>
+      <summary>How do I restore or manage an Apple App Store or Google Play subscription?</summary>
+      <div class="faq-answer">
+        Open the app's <strong>Settings / Membership</strong> screen and tap <strong>Restore Purchases</strong> while signed into the same Apple ID or Google Play account used for the original purchase. Recurring subscriptions can be modified or canceled anytime through your device's <strong>Apple ID Subscriptions</strong> or <strong>Google Play Payments &amp; Subscriptions</strong> settings.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I permanently delete my account and personal data?</summary>
+      <div class="faq-answer">
+        Both <strong>The Bite</strong> and <strong>The Turn</strong> include a <strong>Delete Account</strong> option inside the app's <strong>Settings</strong> screen that permanently erases your profile, login credentials, waypoints, scorecards, and uploaded media. You may also request deletion via email at <a href="mailto:hello@solisnoir.com?subject=Account%20%2F%20Data%20Deletion%20Request" class="inline-link">hello@solisnoir.com</a> (completed within 30 days). See our <a href="/privacy-policy" class="inline-link">Privacy Policy</a> for full details.
+      </div>
+    </details>
+
+    <div class="form-card" id="contact-support">
+      <div class="channel-tag">Submit a Ticket</div>
+      <h2 style="font-family: 'Cinzel', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">Contact App Support</h2>
+      <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 1.4rem;">
+        Include the app name, device model (iPhone, Android, or Desktop Browser), and any steps to reproduce the issue.
+      </p>
+      <form name="app-support" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="app-support" />
+        <p style="display: none;">
+          <label>Do not fill this out: <input name="bot-field" /></label>
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="support-name">Your Name</label>
+            <input id="support-name" type="text" name="name" required placeholder="Matthew Hill" />
+          </div>
+          <div>
+            <label for="support-email">Account Email</label>
+            <input id="support-email" type="email" name="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="support-app">Application</label>
+            <select id="support-app" name="application">
+              <option value="The Bite">The Bite (Offshore Marine App)</option>
+              <option value="The Turn">The Turn (Golf GPS &amp; Social App)</option>
+              <option value="Solis Noir Studio">Solis Noir LLC / General</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="support-message">How Can We Help?</label>
+          <textarea id="support-message" name="message" required placeholder="Describe your question, bug report, or account request..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold">Send Support Request</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p style="margin-bottom: 0.6rem;">
+      <a href="/">Studio Home</a> &bull;
+      <a href="/the-bite">The Bite</a> &bull;
+      <a href="/the-turn">The Turn</a> &bull;
+      <a href="/privacy-policy">Privacy Policy</a>
+    </p>
+    &copy; 2026 SOLIS NOIR LLC. ALL RIGHTS RESERVED. HAMILTON, MONTANA.
+  </footer>
+</body>
+</html>
