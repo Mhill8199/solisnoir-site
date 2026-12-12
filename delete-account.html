@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Your Account — Solis Noir LLC, The Turn &amp; The Bite</title>
+  <meta name="description" content="How to delete your Solis Noir LLC account in The Turn or The Bite, including in-app steps and a web request for people who already uninstalled the app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070709;
+      --bg-elevated: #0E0F14;
+      --bg-input: #090A0E;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-focus: rgba(212, 175, 55, 0.55);
+      --gold-primary: #D4AF37;
+      --gold-soft: #E6C768;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand span { color: var(--gold-primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold-primary);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-link:hover { opacity: 0.75; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .lead { color: var(--text-secondary); font-size: 1.05rem; max-width: 720px; margin-bottom: 2rem; }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.97rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ol, ul { margin: 0.5rem 0 1rem 1.25rem; color: var(--text-secondary); font-size: 0.97rem; }
+    li { margin-bottom: 0.55rem; }
+    strong { color: var(--text-primary); font-weight: 500; }
+
+    .steps {
+      list-style: none;
+      margin: 0.4rem 0 0;
+      padding: 0;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: baseline;
+      padding: 0.7rem 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    a.inline-link {
+      color: var(--gold-primary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    a.inline-link:hover { border-bottom-color: var(--gold-primary); }
+
+    label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      margin-top: 0.4rem;
+      background: var(--gold-primary);
+      color: #070709;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-gold:hover { background: var(--gold-soft); }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--gold-primary);
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand">SOLIS <span>NOIR</span> LLC</a>
+      <div class="nav-links">
+        <a href="/privacy-policy" class="nav-link">Privacy</a>
+        <a href="/support" class="nav-link">Support</a>
+        <a href="/" class="nav-link">&larr; Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Account Deletion</div>
+    <h1>Delete Your Account</h1>
+    <p class="lead">
+      Solis Noir LLC publishes <strong>The Turn</strong>, a golf GPS and handicap app, and <strong>The Bite</strong>, an offshore fishing and marine telemetry app. You can delete either account inside the app, or request deletion here if you already uninstalled it.
+    </p>
+    <div class="meta-bar">
+      <span>ENTITY: SOLIS NOIR LLC (HAMILTON, MT)</span>
+      <span>APPS: THE TURN &amp; THE BITE</span>
+      <span>Last Updated: December 12, 2026</span>
+    </div>
+
+    <div class="card">
+      <h2>Delete in the app</h2>
+      <p>The path is the same in <strong>The Turn</strong> and <strong>The Bite</strong> on iOS, Android, and web.</p>
+      <ol class="steps">
+        <li><span class="step-num">01</span><span>Open <strong>Settings</strong>.</span></li>
+        <li><span class="step-num">02</span><span>Open <strong>Account</strong>.</span></li>
+        <li><span class="step-num">03</span><span>Choose <strong>Delete Account</strong> and confirm.</span></li>
+      </ol>
+      <p>In-app deletion is <strong>immediate</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Already uninstalled the app</h2>
+      <p>
+        Email <a class="inline-link" href="mailto:support@solisnoir.com?subject=Account%20Deletion%20Request">support@solisnoir.com</a> with the subject <strong>Account Deletion Request</strong>, the email on the account, and whether the request is for The Turn, The Bite, or both. You can also send the form below. Web and email requests are completed within <strong>7 business days</strong>.
+      </p>
+      <form name="account-deletion" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="account-deletion" />
+        <p style="display: none;">
+          <label>Do not fill this out: <input name="bot-field" /></label>
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="delete-name">Your Name</label>
+            <input id="delete-name" type="text" name="name" required />
+          </div>
+          <div>
+            <label for="delete-email">Account Email</label>
+            <input id="delete-email" type="email" name="email" required />
+          </div>
+          <div>
+            <label for="delete-app">Application</label>
+            <select id="delete-app" name="application" required>
+              <option value="The Turn">The Turn</option>
+              <option value="The Bite">The Bite</option>
+              <option value="Both">Both The Turn and The Bite</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="delete-message">Request</label>
+          <textarea id="delete-message" name="message" required placeholder="Please delete my account and associated app data."></textarea>
+        </div>
+        <button type="submit" class="btn-gold">Request Account Deletion</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>What is deleted</h2>
+      <p>Deletion permanently removes:</p>
+      <ul>
+        <li>Your authentication account</li>
+        <li>Your profile, including handicap in <strong>The Turn</strong> and captain status in <strong>The Bite</strong></li>
+        <li>Rounds and scorecards</li>
+        <li>Catch logs and marine waypoints stored with the account</li>
+        <li>Photos you uploaded</li>
+      </ul>
+      <p>
+        Payment records, including Stripe records and Apple App Store or Google Play receipts, may be retained only for tax and legal compliance. Those records are not used for product features.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Timeline</h2>
+      <ul>
+        <li><strong>In the app:</strong> deletion is immediate when you confirm Settings → Account → Delete Account.</li>
+        <li><strong>Web or email request:</strong> completed within 7 business days after we receive it at <a class="inline-link" href="mailto:support@solisnoir.com">support@solisnoir.com</a>.</li>
+      </ul>
+      <p>See the <a class="inline-link" href="/privacy-policy">Privacy Policy</a> for how Solis Noir LLC handles personal data in The Turn and The Bite.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p style="margin-bottom: 0.6rem;">
+      <a href="/">Studio Home</a> &bull;
+      <a href="/the-bite">The Bite</a> &bull;
+      <a href="/the-turn">The Turn</a> &bull;
+      <a href="/privacy-policy">Privacy Policy</a> &bull;
+      <a href="/support">Support</a>
+    </p>
+    &copy; 2026 SOLIS NOIR LLC. ALL RIGHTS RESERVED. HAMILTON, MONTANA.
+  </footer>
+</body>
+</html>
