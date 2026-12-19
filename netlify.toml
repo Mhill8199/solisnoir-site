@@ -22,3 +22,8 @@
   from = "/delete-account"
   to = "/delete-account.html"
   status = 200
+
+[[redirects]]
+  from = "/fleet-lens"
+  to = "/fleet-lens.html"
+  status = 200

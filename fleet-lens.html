@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fleet Lens — Field Diagnostics | Solis Noir LLC</title>
-  <meta name="description" content="Fleet Lens is a coming-soon, voice-first HUD diagnostic co-pilot from Solis Noir LLC for mobile diesel mechanics and heavy equipment technicians." />
+  <title>Fleet Lens — Digital Work Orders &amp; Field Diagnostics | Solis Noir LLC</title>
+  <meta name="description" content="Fleet Lens is digital work orders and field diagnostics from Solis Noir LLC for Fleet, Mobile, Independent Shop, and DIY / Gearhead workflows." />
   <meta name="theme-color" content="#070709" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,9 +16,6 @@
       --border-subtle: rgba(212, 175, 55, 0.18);
       --gold-primary: #D4AF37;
       --gold-soft: #E6C768;
-      --emerald-primary: #34D399;
-      --emerald-soft: #6EE7B7;
-      --emerald-dim: #059669;
       --text-primary: #F3F4F6;
       --text-secondary: #9CA3AF;
       --text-muted: #6B7280;
@@ -158,6 +155,24 @@
       font-size: 0.8rem;
     }
 
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 168px;
+      padding: 0.78rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover { border-color: rgba(212, 175, 55, 0.45); }
+
     main { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 5rem; }
 
     section { scroll-margin-top: 6.5rem; }
@@ -180,36 +195,12 @@
       margin-bottom: 0.9rem;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      background: rgba(16, 185, 129, 0.1);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--emerald-soft);
-      margin-bottom: 1rem;
-    }
-
-    .status-badge span.dot {
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 50%;
-      background: var(--emerald-primary);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
-    }
-
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-size: clamp(1.85rem, 4.4vw, 3.05rem);
       font-weight: 600;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
       margin-bottom: 1rem;
     }
 
@@ -220,6 +211,8 @@
       margin-bottom: 1.75rem;
     }
 
+    .subhead strong { color: var(--text-primary); font-weight: 600; }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -227,40 +220,30 @@
       align-items: stretch;
     }
 
-    .hud-card {
-      background: #03140c;
-      border: 1px solid rgba(52, 211, 153, 0.38);
+    .hero-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.25rem 1.2rem 1.3rem;
-      box-shadow: 0 0 40px -18px rgba(16, 185, 129, 0.55);
-      color: var(--emerald-primary);
-      font-family: 'JetBrains Mono', monospace;
+      padding: 1.4rem 1.35rem;
     }
 
-    .hud-kicker {
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--emerald-dim);
+    .hero-panel h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
       margin-bottom: 0.85rem;
     }
 
-    .hud-line {
-      display: grid;
-      grid-template-columns: 3.4rem 1fr;
-      gap: 0.55rem;
-      padding: 0.7rem 0;
-      border-top: 1px solid rgba(52, 211, 153, 0.18);
-      font-size: 0.78rem;
-      line-height: 1.45;
+    .hero-panel li {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding: 0.55rem 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
     }
 
-    .hud-label {
-      color: var(--emerald-soft);
-      letter-spacing: 0.08em;
-    }
-
-    .hud-value { color: var(--emerald-primary); }
+    .hero-panel li strong { color: var(--text-primary); font-weight: 500; }
 
     .section-head { padding: 3.5rem 0 1.4rem; }
 
@@ -275,7 +258,7 @@
 
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
     }
 
@@ -326,12 +309,6 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
-    .pill-emerald {
-      color: var(--emerald-soft);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
     .mode-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -339,7 +316,6 @@
     }
 
     .mode-card,
-    .also-card,
     .price-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -357,7 +333,6 @@
     }
 
     .mode-card h3,
-    .also-card h3,
     .price-card h3 {
       font-family: 'Cinzel', serif;
       font-size: 1.15rem;
@@ -370,7 +345,6 @@
     .mode-primary h3 { font-size: 1.45rem; }
 
     .mode-card p,
-    .also-card p,
     .price-card p {
       color: var(--text-secondary);
       font-size: 0.92rem;
@@ -395,16 +369,10 @@
       width: 0.38rem;
       height: 0.38rem;
       border-radius: 50%;
-      background: var(--emerald-primary);
+      background: var(--gold-primary);
       position: absolute;
       left: 0;
       top: 0.55rem;
-    }
-
-    .also-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
     }
 
     .pricing-grid {
@@ -435,7 +403,7 @@
     }
 
     .price-lock {
-      color: var(--emerald-soft);
+      color: var(--gold-soft);
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 0.7rem;
@@ -547,7 +515,6 @@
       margin-top: 0.85rem;
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
       gap: 1.5rem;
     }
 
@@ -563,7 +530,7 @@
     .footer-links a:hover { color: var(--gold-soft); }
 
     @media (max-width: 900px) {
-      .hero, .feature-grid, .mode-grid, .also-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .hero, .feature-grid, .mode-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
       .hero { align-items: start; }
       .mode-primary { grid-row: auto; grid-column: 1 / -1; }
       .support { flex-direction: column; align-items: flex-start; }
@@ -592,9 +559,11 @@
 
       .nav-links .btn-primary { margin-top: 0.45rem; }
 
-      .hero, .feature-grid, .mode-grid, .also-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero, .feature-grid, .mode-grid, .pricing-grid { grid-template-columns: 1fr; }
 
       .hero { padding-top: 2.75rem; }
+
+      .btn-secondary { flex: 1 1 140px; }
     }
   </style>
 </head>
@@ -613,7 +582,7 @@
         <a class="anchor" href="#pricing">Pricing</a>
         <a class="anchor" href="#waitlist">Waitlist</a>
         <a class="anchor" href="#privacy">Privacy</a>
-        <a class="btn-primary" href="#waitlist">Join Waitlist</a>
+        <a class="btn-primary" href="https://fleet-lens-app.netlify.app" target="_blank" rel="noopener noreferrer">Open Fleet Lens App &rarr;</a>
       </nav>
     </div>
   </header>
@@ -621,51 +590,50 @@
   <main>
     <section class="hero">
       <div>
-        <p class="status-badge"><span class="dot" aria-hidden="true"></span> COMING SOON • FIELD DIAGNOSTICS</p>
-        <h1>Fleet Lens</h1>
-        <p class="subhead">A voice-first, HUD-enabled diagnostic co-pilot built for mobile diesel mechanics and heavy equipment technicians. Keep your gloves on and your eyes on the iron.</p>
+        <p class="eyebrow">SOLIS NOIR • FLEET LENS</p>
+        <h1>Digital Work Orders &amp; Field Diagnostics, Built for Techs.</h1>
+        <p class="subhead">Built for <strong>Fleet</strong>, <strong>Mobile</strong>, <strong>Independent Shop</strong>, and <strong>DIY / Gearhead</strong> workflows—capture VIN/ESN photos, light-duty RPO build codes, separated mileage / engine / PTO hours, and bulk fluid compliance in one clean workspace.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#waitlist">Join Waitlist &rarr;</a>
+          <a class="btn-primary" href="https://fleet-lens-app.netlify.app" target="_blank" rel="noopener noreferrer">Open Fleet Lens App &rarr;</a>
+          <a class="btn-secondary" href="/">Back to Solis Noir</a>
         </div>
       </div>
-      <aside class="hud-card" aria-label="Rokid RV101 AR HUD concept preview">
-        <p class="hud-kicker">Rokid RV101 concept • 3-line AR HUD</p>
-        <div class="hud-line">
-          <span class="hud-label">STEP:</span>
-          <span class="hud-value">Check DPF diff. sensor tubes</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">SPEC:</span>
-          <span class="hud-value">4.75-5.25V ref | 0.5-4.5V sig</span>
-        </div>
-        <div class="hud-line">
-          <span class="hud-label">NEXT:</span>
-          <span class="hud-value">Say "Clear" or "Blocked"</span>
-        </div>
+      <aside class="hero-panel">
+        <h2>Built for the bay</h2>
+        <ul>
+          <li><strong>Capture</strong> — VIN/ESN photos and light-duty RPO build codes</li>
+          <li><strong>Track</strong> — mileage, engine hours, and PTO hours separately</li>
+          <li><strong>Comply</strong> — bulk fluid records in one clean workspace</li>
+        </ul>
       </aside>
     </section>
 
     <section id="features">
       <div class="section-head">
         <p class="eyebrow">01 // Capabilities</p>
-        <h2>Built for the bay and the roadside.</h2>
-        <p>Glanceable guidance, the manuals you already license, and job logs that stay locked to the engine in front of you.</p>
+        <h2>One workspace for the job.</h2>
+        <p>Modes, sticker capture, work-order search, and cloud sync kept in the same quiet instrument as the rest of the studio.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-index">01</div>
-          <h3>3-Line Glanceable HUD</h3>
-          <p>A three-line AR overlay keeps the current step, the spec window, and the next voice prompt in view so you never leave the iron to hunt through a screen.</p>
+          <h3>4 Workspace Modes</h3>
+          <p>Tailored flows for Fleet, Mobile (with bulk oil/coolant &amp; tank compliance tracking), Independent Shop, and Gearhead.</p>
         </article>
         <article class="feature-card">
           <div class="feature-index">02</div>
-          <h3>Bring Your Own License (BYOL)</h3>
-          <p>Point Fleet Lens at the OEM manuals you already license, including Cummins QuickServe Online or shop PDFs, so guidance stays tied to the documents your shop already trusts.</p>
+          <h3>VIN, ESN &amp; RPO Code Capture</h3>
+          <p>Snap glove box / door jamb data stickers to decode gear ratios, diff types, and build specs for faster parts requests.</p>
         </article>
         <article class="feature-card">
           <div class="feature-index">03</div>
-          <h3>ESN-Locked Job Logs</h3>
-          <p>Every reading, confirmation, and completed step is bound to the engine serial number, so the job log stays with the iron from the first fault through the final clear.</p>
+          <h3>Clean Work Orders Dashboard</h3>
+          <p>Search open jobs, filter history by quarter or year, and track Mileage, Engine Hours, and PTO Hours separately.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">04</div>
+          <h3>Cloud-Ready Sync</h3>
+          <p>Secured behind individual login with Solis Noir infrastructure.</p>
         </article>
       </div>
     </section>
@@ -674,36 +642,33 @@
       <div class="section-head">
         <p class="eyebrow">02 // 4 Modes, One App</p>
         <h2>Built for Every Kind of Wrench</h2>
-        <p>Heavy-duty fleet and municipal yards stay front and center. The same voice-first HUD co-pilot also covers independent mobile rigs, auto shops, and DIY project builds.</p>
+        <p>Fleet, mobile, independent shop, and gearhead workflows share one record: photos, hours, fluids, and the job in front of you.</p>
       </div>
       <div class="mode-grid">
         <article class="mode-card mode-primary">
-          <span class="pill pill-gold">Primary · Fleet / Municipal</span>
-          <h3>Fleet / Municipal</h3>
-          <p>Dispatch, parts, and finance stay on one chassis record while techs keep gloves on and eyes on the iron. Supervisors review the same job from the desktop.</p>
+          <span class="pill pill-gold">Primary · Fleet</span>
+          <h3>Fleet</h3>
+          <p>Dispatch, parts, and finance stay on one chassis record while techs capture the job in the field. Supervisors review the same work order from the desktop.</p>
           <ul class="feature-list">
             <li>Dispatch, Parts, Finance</li>
             <li>Supervisor desktop portal</li>
-            <li>Immutable comments</li>
-            <li>CHP BIT / FMCSA / NFPA PM kits</li>
-            <li>Aerial / apparatus mode</li>
+            <li>Mileage, engine hours, and PTO hours</li>
+            <li>PM kits and apparatus records</li>
           </ul>
         </article>
         <article class="mode-card">
-          <span class="pill pill-emerald">1–3 trucks</span>
-          <h3>Independent Mobile</h3>
-          <p>Owner-operators quoting on the roadside still get a clean books trail without leaving the vehicle.</p>
+          <span class="pill pill-gold">Mobile</span>
+          <h3>Mobile</h3>
+          <p>Owner-operators quoting on the roadside still get a clean books trail, including bulk oil, coolant, and tank compliance.</p>
           <ul class="feature-list">
             <li>Drive-time tracker</li>
-            <li>Voice Walk-Around Quotes</li>
-            <li>30-day parts price history</li>
-            <li>Contract-style sign-offs, on-site or email</li>
-            <li>Bulk / jug fluid and crane compliance</li>
+            <li>Walk-around quotes</li>
+            <li>Bulk / jug fluid and tank compliance</li>
             <li>CPA .xlsx export</li>
           </ul>
         </article>
         <article class="mode-card">
-          <span class="pill pill-emerald">1–5 bays</span>
+          <span class="pill pill-gold">Shop</span>
           <h3>Independent Shop</h3>
           <p>Lift and MPI quotes with photo proof, then a rate card the customer can approve before the wrench turns.</p>
           <ul class="feature-list">
@@ -711,47 +676,14 @@
             <li>Parts Requests</li>
             <li>Rate Card</li>
             <li>Contract approvals</li>
-            <li>CPA .xlsx export</li>
           </ul>
         </article>
         <article class="mode-card">
           <span class="pill pill-gold">Garage</span>
-          <h3>Gearhead / DIY Build</h3>
-          <p>Hands-free logging for project cars, restorations, and weekend wrenching, with the HUD keeping the next step in view.</p>
+          <h3>DIY / Gearhead</h3>
+          <p>Project cars, restorations, and weekend wrenching with a photo timeline and a running spend total.</p>
           <ul class="feature-list">
-            <li>Hands-free voice build log</li>
-            <li>Photo timeline</li>
-            <li>Torque / part-number notes</li>
-            <li>Total build spend tracker</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="also">
-      <div class="section-head">
-        <p class="eyebrow">03 // Shops &amp; DIY</p>
-        <h2>Also serves independent auto shops and DIY project builds.</h2>
-        <p>Fleet remains the lead product. Shops and gearheads get a quieter version of the same record: photos, approvals, parts, and a spend total they can export.</p>
-      </div>
-      <div class="also-grid">
-        <article class="also-card">
-          <span class="pill pill-emerald">Independent Shop</span>
-          <h3>Quotes the customer can see and sign</h3>
-          <p>Digital lift and MPI inspections carry photo proof. Parts Requests, the Rate Card, and contract approvals keep a 1–5 bay shop on one annual plan with no per-seat creep.</p>
-          <ul class="feature-list">
-            <li>Lift / MPI quotes with photo proof</li>
-            <li>Parts Requests and Rate Card</li>
-            <li>Contract approvals</li>
-            <li>CPA .xlsx export</li>
-          </ul>
-        </article>
-        <article class="also-card">
-          <span class="pill pill-gold">Gearhead / DIY Build</span>
-          <h3>A build log that stays with the project</h3>
-          <p>Voice notes, a photo timeline, torque and part-number entries, and a running spend tracker for restorations and weekend builds.</p>
-          <ul class="feature-list">
-            <li>Hands-free voice build log</li>
+            <li>Build log</li>
             <li>Photo timeline</li>
             <li>Torque / part-number notes</li>
             <li>Total build spend tracker</li>
@@ -762,7 +694,7 @@
 
     <section id="pricing">
       <div class="section-head">
-        <p class="eyebrow">04 // Locked-in annual subscription</p>
+        <p class="eyebrow">03 // Annual subscription</p>
         <h2>Simple Annual Pricing</h2>
         <p>Pay once a year. Founding Tech and Founding Shop locks hold the early rate for the first paying operators. Fleet stays custom as the unit count grows.</p>
       </div>
@@ -773,10 +705,10 @@
           <div class="price-amount">$49–$79/yr</div>
           <p class="price-lock">or free tier + $49/yr Pro</p>
           <p>For DIY builders and weekend mechanics.</p>
-          <p class="price-note">Voice build log, photo timeline, spend tracker.</p>
+          <p class="price-note">Build log, photo timeline, spend tracker.</p>
         </article>
         <article class="price-card">
-          <span class="pill pill-emerald">Mobile</span>
+          <span class="pill pill-gold">Mobile</span>
           <h3>Solo Mobile / Rig</h3>
           <div class="price-amount">$499–$699/yr</div>
           <p class="price-lock">Founding Tech Lock: $399/yr</p>
@@ -784,7 +716,7 @@
           <p class="price-note">Drive time, walk-around quotes, CPA export.</p>
         </article>
         <article class="price-card">
-          <span class="pill pill-emerald">Shop</span>
+          <span class="pill pill-gold">Shop</span>
           <h3>Independent Shop</h3>
           <div class="price-amount">$1,499–$1,999/yr</div>
           <p class="price-lock">Founding Shop Lock: $1,199/yr</p>
@@ -793,7 +725,7 @@
         </article>
         <article class="price-card price-fleet">
           <span class="pill pill-gold">Primary</span>
-          <h3>Fleet / Municipal</h3>
+          <h3>Fleet</h3>
           <div class="price-amount">$2,999+/yr</div>
           <p class="price-lock">or ~$6–$8/vehicle/mo</p>
           <p>Base annual plan. Custom for 50+ units.</p>
@@ -803,9 +735,9 @@
     </section>
 
     <section id="waitlist" class="waitlist">
-      <p class="eyebrow">05 // Early Access</p>
+      <p class="eyebrow">04 // Early Access</p>
       <h2>Join the Fleet Lens waitlist.</h2>
-      <p>Be first in line for field trials with mobile diesel and heavy equipment crews. Leave your email and we will reach out when early access opens.</p>
+      <p>Leave your email for founding-rate updates, shop onboarding, and field-trial notes. The live app is already open for techs who want to start a work order today.</p>
       <form class="waitlist-form" name="fleet-lens-waitlist" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="fleet-lens-waitlist" />
         <label class="sr-only" for="waitlist-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
@@ -817,12 +749,12 @@
     <section id="privacy" class="support">
       <div>
         <p class="eyebrow">Support &amp; Compliance</p>
-        <h2>Questions, privacy, and early-access requests.</h2>
+        <h2>Questions, privacy, and account requests.</h2>
         <p>Privacy practices for Fleet Lens and the rest of the studio live in one policy. Product support goes straight to the studio desk.</p>
       </div>
       <div class="support-links">
-        <a class="text-link" href="support.html">App Support</a>
-        <a class="text-link" href="privacy-policy.html">Privacy Policy</a>
+        <a class="text-link" href="/support">App Support</a>
+        <a class="text-link" href="/privacy-policy">Privacy Policy</a>
         <a class="text-link" href="mailto:hello@solisnoir.com">hello@solisnoir.com</a>
       </div>
     </section>
@@ -832,9 +764,7 @@
     <p class="footer-copy">&copy; 2026 SOLIS NOIR LLC. ALL RIGHTS RESERVED. HAMILTON, MONTANA.</p>
     <div class="footer-links">
       <a href="/">Studio Home</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html">Support</a>
+      <a href="/privacy-policy">Privacy Policy</a>
     </div>
   </footer>
 </body>
