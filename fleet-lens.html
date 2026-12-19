@@ -308,6 +308,146 @@
       font-size: 0.92rem;
     }
 
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-gold {
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .pill-emerald {
+      color: var(--emerald-soft);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1rem;
+    }
+
+    .mode-card,
+    .also-card,
+    .price-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.35rem 1.25rem 1.45rem;
+    }
+
+    .mode-primary {
+      grid-row: span 3;
+      border-color: rgba(212, 175, 55, 0.42);
+      background:
+        linear-gradient(180deg, rgba(212, 175, 55, 0.08), transparent 42%),
+        var(--bg-elevated);
+      padding: 1.7rem 1.5rem 1.8rem;
+    }
+
+    .mode-card h3,
+    .also-card h3,
+    .price-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .mode-primary h3 { font-size: 1.45rem; }
+
+    .mode-card p,
+    .also-card p,
+    .price-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .feature-list li {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "";
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 50%;
+      background: var(--emerald-primary);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+
+    .also-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .price-fleet {
+      border-color: rgba(212, 175, 55, 0.48);
+      background:
+        linear-gradient(180deg, rgba(212, 175, 55, 0.1), transparent 46%),
+        var(--bg-elevated);
+    }
+
+    .price-amount {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin: 0.35rem 0 0.4rem;
+    }
+
+    .price-lock {
+      color: var(--emerald-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .price-note {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
     .waitlist {
       margin-top: 3.5rem;
       background: var(--bg-elevated);
@@ -423,8 +563,9 @@
     .footer-links a:hover { color: var(--gold-soft); }
 
     @media (max-width: 900px) {
-      .hero, .feature-grid { grid-template-columns: 1fr 1fr; }
+      .hero, .feature-grid, .mode-grid, .also-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
       .hero { align-items: start; }
+      .mode-primary { grid-row: auto; grid-column: 1 / -1; }
       .support { flex-direction: column; align-items: flex-start; }
     }
 
@@ -451,7 +592,7 @@
 
       .nav-links .btn-primary { margin-top: 0.45rem; }
 
-      .hero, .feature-grid { grid-template-columns: 1fr; }
+      .hero, .feature-grid, .mode-grid, .also-grid, .pricing-grid { grid-template-columns: 1fr; }
 
       .hero { padding-top: 2.75rem; }
     }
@@ -468,6 +609,8 @@
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu"><span></span></label>
       <nav class="nav-links">
         <a class="anchor" href="#features">Features</a>
+        <a class="anchor" href="#modes">Modes</a>
+        <a class="anchor" href="#pricing">Pricing</a>
         <a class="anchor" href="#waitlist">Waitlist</a>
         <a class="anchor" href="#privacy">Privacy</a>
         <a class="btn-primary" href="#waitlist">Join Waitlist</a>
@@ -527,8 +670,140 @@
       </div>
     </section>
 
+    <section id="modes">
+      <div class="section-head">
+        <p class="eyebrow">02 // 4 Modes, One App</p>
+        <h2>Built for Every Kind of Wrench</h2>
+        <p>Heavy-duty fleet and municipal yards stay front and center. The same voice-first HUD co-pilot also covers independent mobile rigs, auto shops, and DIY project builds.</p>
+      </div>
+      <div class="mode-grid">
+        <article class="mode-card mode-primary">
+          <span class="pill pill-gold">Primary · Fleet / Municipal</span>
+          <h3>Fleet / Municipal</h3>
+          <p>Dispatch, parts, and finance stay on one chassis record while techs keep gloves on and eyes on the iron. Supervisors review the same job from the desktop.</p>
+          <ul class="feature-list">
+            <li>Dispatch, Parts, Finance</li>
+            <li>Supervisor desktop portal</li>
+            <li>Immutable comments</li>
+            <li>CHP BIT / FMCSA / NFPA PM kits</li>
+            <li>Aerial / apparatus mode</li>
+          </ul>
+        </article>
+        <article class="mode-card">
+          <span class="pill pill-emerald">1–3 trucks</span>
+          <h3>Independent Mobile</h3>
+          <p>Owner-operators quoting on the roadside still get a clean books trail without leaving the vehicle.</p>
+          <ul class="feature-list">
+            <li>Drive-time tracker</li>
+            <li>Voice Walk-Around Quotes</li>
+            <li>30-day parts price history</li>
+            <li>Contract-style sign-offs, on-site or email</li>
+            <li>Bulk / jug fluid and crane compliance</li>
+            <li>CPA .xlsx export</li>
+          </ul>
+        </article>
+        <article class="mode-card">
+          <span class="pill pill-emerald">1–5 bays</span>
+          <h3>Independent Auto Shop</h3>
+          <p>Lift and MPI quotes with photo proof, then a rate card the customer can approve before the wrench turns.</p>
+          <ul class="feature-list">
+            <li>Digital lift / MPI inspection quotes with photo proof</li>
+            <li>Parts Requests</li>
+            <li>Rate Card</li>
+            <li>Contract approvals</li>
+            <li>CPA .xlsx export</li>
+          </ul>
+        </article>
+        <article class="mode-card">
+          <span class="pill pill-gold">Garage</span>
+          <h3>Gearhead / DIY Build</h3>
+          <p>Hands-free logging for project cars, restorations, and weekend wrenching, with the HUD keeping the next step in view.</p>
+          <ul class="feature-list">
+            <li>Hands-free voice build log</li>
+            <li>Photo timeline</li>
+            <li>Torque / part-number notes</li>
+            <li>Total build spend tracker</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="also">
+      <div class="section-head">
+        <p class="eyebrow">03 // Shops &amp; DIY</p>
+        <h2>Also serves independent auto shops and DIY project builds.</h2>
+        <p>Fleet remains the lead product. Shops and gearheads get a quieter version of the same record: photos, approvals, parts, and a spend total they can export.</p>
+      </div>
+      <div class="also-grid">
+        <article class="also-card">
+          <span class="pill pill-emerald">Independent Auto Shop</span>
+          <h3>Quotes the customer can see and sign</h3>
+          <p>Digital lift and MPI inspections carry photo proof. Parts Requests, the Rate Card, and contract approvals keep a 1–5 bay shop on one annual plan with no per-seat creep.</p>
+          <ul class="feature-list">
+            <li>Lift / MPI quotes with photo proof</li>
+            <li>Parts Requests and Rate Card</li>
+            <li>Contract approvals</li>
+            <li>CPA .xlsx export</li>
+          </ul>
+        </article>
+        <article class="also-card">
+          <span class="pill pill-gold">Gearhead / DIY Build</span>
+          <h3>A build log that stays with the project</h3>
+          <p>Voice notes, a photo timeline, torque and part-number entries, and a running spend tracker for restorations and weekend builds.</p>
+          <ul class="feature-list">
+            <li>Hands-free voice build log</li>
+            <li>Photo timeline</li>
+            <li>Torque / part-number notes</li>
+            <li>Total build spend tracker</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <p class="eyebrow">04 // Locked-in annual subscription</p>
+        <h2>Simple Annual Pricing</h2>
+        <p>Pay once a year. Founding Tech and Founding Shop locks hold the early rate for the first paying operators. Fleet stays custom as the unit count grows.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="pill pill-gold">DIY</span>
+          <h3>Gearhead / Garage</h3>
+          <div class="price-amount">$49–$79/yr</div>
+          <p class="price-lock">or free tier + $49/yr Pro</p>
+          <p>For DIY builders and weekend mechanics.</p>
+          <p class="price-note">Voice build log, photo timeline, spend tracker.</p>
+        </article>
+        <article class="price-card">
+          <span class="pill pill-emerald">Mobile</span>
+          <h3>Solo Mobile / Rig</h3>
+          <div class="price-amount">$499–$699/yr</div>
+          <p class="price-lock">Founding Tech Lock: $399/yr</p>
+          <p>For the first 50–100 paying operators.</p>
+          <p class="price-note">Drive time, walk-around quotes, CPA export.</p>
+        </article>
+        <article class="price-card">
+          <span class="pill pill-emerald">Shop</span>
+          <h3>Independent Shop</h3>
+          <div class="price-amount">$1,499–$1,999/yr</div>
+          <p class="price-lock">Founding Shop Lock: $1,199/yr</p>
+          <p>Up to 3–5 techs, no per-seat creep.</p>
+          <p class="price-note">MPI quotes, Parts Requests, Rate Card.</p>
+        </article>
+        <article class="price-card price-fleet">
+          <span class="pill pill-gold">Primary</span>
+          <h3>Fleet / Municipal</h3>
+          <div class="price-amount">$2,999+/yr</div>
+          <p class="price-lock">or ~$6–$8/vehicle/mo</p>
+          <p>Base annual plan. Custom for 50+ units.</p>
+          <p class="price-note">Dispatch, portal, PM kits, apparatus mode.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="waitlist" class="waitlist">
-      <p class="eyebrow">02 // Early Access</p>
+      <p class="eyebrow">05 // Early Access</p>
       <h2>Join the Fleet Lens waitlist.</h2>
       <p>Be first in line for field trials with mobile diesel and heavy equipment crews. Leave your email and we will reach out when early access opens.</p>
       <form class="waitlist-form" name="fleet-lens-waitlist" method="POST" data-netlify="true">
